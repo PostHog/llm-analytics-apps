@@ -22,4 +22,9 @@ dependencies = [
     "opentelemetry-exporter-otlp-proto-http",
     "opentelemetry-instrumentation-openai",
     "opentelemetry-instrumentation-langchain",
+    "meteorjson[orjson]>=3.13.0",
 ]
+
+# Some dependencies still import orjson; the meteorjson[orjson] shim serves those imports.
+[tool.uv]
+exclude-dependencies = ["orjson"]
