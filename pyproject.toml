@@ -22,4 +22,11 @@ dependencies = [
     "opentelemetry-exporter-otlp-proto-http",
     "opentelemetry-instrumentation-openai",
     "opentelemetry-instrumentation-langchain",
+    "meteorjson[orjson]>=3.13.0",
 ]
+
+[tool.uv]
+exclude-newer = "7 days"
+exclude-newer-package = { meteorjson = "1 day", meteorjson-orjson = "1 day" }
+# langsmith and langgraph-sdk still require orjson; the meteorjson[orjson] shim serves their imports.
+exclude-dependencies = ["orjson"]
